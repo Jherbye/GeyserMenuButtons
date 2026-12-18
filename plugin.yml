@@ -1,0 +1,13 @@
+name: GeyserMenuButtons
+version: 1.0
+main: me.menu.MenuButtons
+api-version: "1.21"
+softdepend: [GeyserMenuCompanion, GeyserMenu-Companion, floodgate]
+commands:
+  menuaddon:
+    description: Reload the Bedrock menu buttons
+    usage: /menuaddon reload
+    permission: menuaddon.admin
+permissions:
+  menuaddon.admin:
+    default: op

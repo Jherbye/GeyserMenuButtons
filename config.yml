@@ -1,0 +1,31 @@
+# Bedrock menu buttons (opened by double-tapping the inventory button).
+# After editing, run /menuaddon reload (or restart).
+#
+# Each button needs: text, and either "command" (run as the player, no slash)
+# or "type: pay" for the Pay form.
+# Optional: priority (lower = higher in the menu), image-url, permission.
+
+# Command run by the Pay form. %player% and %amount% are filled in.
+pay-command: "pay %player% %amount%"
+
+buttons:
+  balance:
+    text: "Balance"
+    command: "balance"
+    priority: 10
+  pay:
+    text: "Pay"
+    type: pay
+    priority: 20
+  leaderboard:
+    text: "Leaderboard"
+    command: "leaderboard"
+    priority: 30
+  sellgui:
+    text: "Sell"
+    command: "sellgui"
+    priority: 40
+  shop:
+    text: "Shop"
+    command: "shop"
+    priority: 50

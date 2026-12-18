@@ -1,0 +1,26 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download GeyserMenu Companion
+        run: |
+          mkdir -p libs
+          URL=$(curl -s -H "User-Agent: GeyserMenuButtons" "https://api.modrinth.com/v2/project/geysermenu-companion/version" | jq -r '[.[].files[] | select(.filename | test("spigot";"i"))][0].url')
+          echo "Downloading $URL"
+          curl -L -H "User-Agent: GeyserMenuButtons" -o libs/companion.jar "$URL"
+          unzip -l libs/companion.jar | grep -i "companion/api" || (echo "API classes not found in companion jar"; unzip -l libs/companion.jar | head -50; exit 1)
+      - name: Build
+        run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeyserMenuButtons
+          path: target/GeyserMenuButtons.jar
